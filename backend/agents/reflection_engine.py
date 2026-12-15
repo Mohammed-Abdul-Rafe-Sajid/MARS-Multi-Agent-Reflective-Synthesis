@@ -1,15 +1,3 @@
-"""
-Reflection Policy Engine — Section 3.7 / Section 0.5
-
-Fixes applied:
-- select_strategy no longer triggers RETRIEVE_EVIDENCE when weak_ratio is
-  high but claims already have papers (arXiv reality — they always cite 1 paper).
-  Instead it correctly differentiates:
-    * weak_ratio high + papers present → REWRITE_SYNTHESIS
-    * insufficient papers (0 citing papers) → RETRIEVE_EVIDENCE
-- has_converged skips iteration 1 (enforced by orchestrator)
-"""
-
 from loguru import logger
 from utils.schemas import (
     ClaimObject, VerificationStatus, ReflectionStrategy,
